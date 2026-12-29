@@ -177,7 +177,8 @@ export default function HomeRoute() {
   const pageRef = useRef<HTMLDivElement>(null);
   const heroCtaRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState("home");
-  const [inView, setInView] = useState<Record<string, boolean>>({ hero: true });
+  const servicesCtaRef = useRef<HTMLDivElement>(null);
+  const [showPill, setShowPill] = useState(false);
 
   useEffect(() => {
     const scroller = pageRef.current?.closest("main");
@@ -191,39 +192,18 @@ export default function HomeRoute() {
       }
       const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2;
       setActive(atBottom ? "contact" : current);
+      const isOnScreen = (el: HTMLElement | null) => {
+        if (!el) return false;
+        const rect = el.getBoundingClientRect();
+        const bounds = scroller.getBoundingClientRect();
+        return rect.bottom > bounds.top && rect.top < bounds.bottom;
+      };
+      setShowPill(!isOnScreen(heroCtaRef.current) && !isOnScreen(servicesCtaRef.current));
     };
     scroller.addEventListener("scroll", update, { passive: true });
     update();
     return () => scroller.removeEventListener("scroll", update);
   }, []);
-
-  useEffect(() => {
-    const scroller = pageRef.current?.closest("main");
-    if (!scroller) return;
-    const targets = new Map<Element, string>();
-    if (heroCtaRef.current) targets.set(heroCtaRef.current, "hero");
-    for (const id of ["services", "contact"]) {
-      const el = document.getElementById(id);
-      if (el) targets.set(el, id);
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        setInView((prev) => {
-          const next = { ...prev };
-          for (const entry of entries) {
-            const key = targets.get(entry.target);
-            if (key) next[key] = entry.isIntersecting;
-          }
-          return next;
-        });
-      },
-      { root: scroller },
-    );
-    targets.forEach((_, el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
-  const showPill = !inView.hero && !inView.services && !inView.contact;
 
   return (
     <div ref={pageRef} id="home" className="w-full overflow-x-clip bg-white font-['Instrument_Sans_Variable',sans-serif] text-[#53574a] [color-scheme:light]">
@@ -274,7 +254,7 @@ export default function HomeRoute() {
           </div>
           <div className="mt-5 md:mt-0">
             <p className={`${BODY} max-w-[395px]`}>Pick what you need and we’ll work out the fit, fabric and details together.</p>
-            <div className="mt-5 md:mt-3.5 md:max-w-[346px] xl:mt-4">
+            <div ref={servicesCtaRef} className="mt-5 md:mt-3.5 md:max-w-[346px] xl:mt-4">
               <Button message={ORDER_MESSAGE} className="px-5 text-base">Start your custom order</Button>
               <p className={`${NOTE} mt-2.5`}>Share an idea, a question, or a date you have in mind.</p>
             </div>
