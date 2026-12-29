@@ -238,7 +238,6 @@ export default function HomeRoute() {
             </p>
             <div ref={heroCtaRef} className="mt-2.5 md:mt-4 xl:mt-6 xl:max-w-[342px]">
               <Button message={ORDER_MESSAGE} className="px-5 text-base">Start your custom order</Button>
-              <p className={`${NOTE} mt-2.5`}>Replies on WhatsApp within a few hours.</p>
             </div>
           </div>
           <figure>
@@ -338,7 +337,7 @@ export default function HomeRoute() {
             </ol>
           </div>
           <figure>
-            <img loading="lazy" src={asset("process.jpg")} alt="A tailor shaping cut cloth on the cutting table" className="aspect-[346/278] w-full object-cover object-[50%_60%] md:aspect-[379/390] xl:aspect-[684/485]" />
+            <img loading="lazy" src="https://cdn.builder.io/api/v1/image/assets%2Fdc259c0321634678add1993a052fcfcb%2F69c842c8bdd4486294dde906a78e6c16?format=webp&width=800&height=1200" alt="A tailor shaping cut cloth on the cutting table" className="aspect-[346/278] w-full object-cover object-[50%_60%] md:aspect-[379/390] xl:aspect-[684/485]" />
             <figcaption className={CAPTION}>FROM THE CUTTING TABLE</figcaption>
           </figure>
         </div>
@@ -391,7 +390,6 @@ export default function HomeRoute() {
             <p className={`${SERIF} text-[32px] leading-8 tracking-[-0.7px]`}>Deshorlar Hems</p>
             <p className="text-[9px] font-semibold uppercase leading-4 tracking-[1.05px] text-[#dce68f] md:text-xs md:leading-[19px]">Made to fit</p>
           </div>
-          <p className="mt-4 text-sm leading-[17px] md:mt-2.5 md:text-base md:leading-6">Replies come on WhatsApp within a few hours.</p>
           <div className="mt-4 flex flex-col gap-6 md:flex-row-reverse md:items-center md:justify-between md:border-t md:border-[#3f3f38] md:pt-4">
             <Socials />
             <nav aria-label="Footer" className="flex justify-between text-[11px] font-semibold leading-5 md:w-[365px] md:justify-start md:gap-[37px] md:text-[13px]">
