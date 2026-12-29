@@ -1,4 +1,6 @@
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/playfair-display";
 
 @import "tailwindcss";
 @import "@agent-native/toolkit/styles.css";
@@ -277,4 +279,89 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--muted-foreground) / 0.34);
+}
+
+/* Deshorlar Hems palette: the public site looks the same in light and dark. */
+:root,
+.dark {
+  --background: 0 0% 100%;
+  --foreground: 90 11% 15%;
+  --primary: 69 63% 75%;
+  --primary-foreground: 90 11% 15%;
+  --muted-foreground: 78 10% 31%;
+  --border: 45 15% 74%;
+  --ring: 90 11% 15%;
+}
+
+.agent-native-app-main {
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.agent-native-app-main::-webkit-scrollbar {
+  display: none;
+}
+
+.order-pill {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease,
+    visibility 200ms;
+}
+
+.order-pill[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition:
+    opacity 240ms ease,
+    transform 240ms ease,
+    visibility 240ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .order-pill,
+  .order-pill[data-visible="true"] {
+    transform: none;
+  }
+}
+
+@keyframes studio-photo-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+img[src*=".jpg"] {
+  animation: studio-photo-in 700ms ease-out both;
+}
+
+@media (hover: hover) {
+  :where(li, figure):has(> img[src*=".jpg"]) {
+    overflow: hidden;
+  }
+
+  img[src*=".jpg"] {
+    transition: transform 700ms ease;
+  }
+
+  img[src*=".jpg"]:hover {
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img[src*=".jpg"] {
+    animation: none;
+  }
+
+  img[src*=".jpg"]:hover {
+    transform: none;
+  }
 }
