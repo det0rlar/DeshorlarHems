@@ -38,14 +38,14 @@ visual direction — read and preserve them on every subsequent build; do not
 re-derive a new direction. The first UI pass must fill these fields in as
 part of that build, not leave them as an empty template.
 
-- Product mode: `operate` | `read` | `persuade` | `experience`
-- Audience and cadence:
-- Visual world (name + the feeling it creates):
-- Palette family + neutral undertone:
-- Type treatment:
-- Composition:
-- Shape language:
-- Anti-references (defaults this app must not drift toward):
+- Product mode: `persuade`
+- Audience and cadence: people commissioning custom clothes; one scrolling page that ends in a WhatsApp message
+- Visual world (name + the feeling it creates): Tailor's studio, from the user's Figma design; warm, personal, editorial
+- Palette family + neutral undertone: olive-charcoal ink (#252921) and lime accent (#dce898) on white and warm cream (#f5f1e6, #e9e6d6)
+- Type treatment: Playfair Display headings, Instrument Sans body and tracked uppercase labels, Inter for FAQ
+- Composition: photo-led sections; 22/40/96px gutters on mobile/tablet/desktop; hairline dividers
+- Shape language: square corners on images and buttons; round FAQ toggles only
+- Anti-references (defaults this app must not drift toward): rounded SaaS cards, shadows, gradients, icons or sections not in the design
 
 ## Agent-Native is structural, not visual
 

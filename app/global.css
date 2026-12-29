@@ -1,4 +1,6 @@
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/playfair-display";
 
 @import "tailwindcss";
 @import "@agent-native/toolkit/styles.css";
@@ -277,4 +279,20 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--muted-foreground) / 0.34);
+}
+
+/* Deshorlar Hems palette: the public site looks the same in light and dark. */
+:root,
+.dark {
+  --background: 0 0% 100%;
+  --foreground: 90 11% 15%;
+  --primary: 69 63% 75%;
+  --primary-foreground: 90 11% 15%;
+  --muted-foreground: 78 10% 31%;
+  --border: 45 15% 74%;
+  --ring: 90 11% 15%;
+}
+
+.agent-native-app-main {
+  scroll-behavior: smooth;
 }
