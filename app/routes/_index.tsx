@@ -136,7 +136,6 @@ function Socials() {
   const links = [
     ["Instagram", "instagram", STUDIO.instagramUrl],
     ["TikTok", "tiktok", STUDIO.tiktokUrl],
-    ["Email", "gmail", `mailto:${STUDIO.email}`],
   ];
   return (
     <div className="flex">
