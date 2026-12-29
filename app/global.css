@@ -328,3 +328,40 @@
     transform: none;
   }
 }
+
+@keyframes studio-photo-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+img[src*=".jpg"] {
+  animation: studio-photo-in 700ms ease-out both;
+}
+
+@media (hover: hover) {
+  :where(li, figure):has(> img[src*=".jpg"]) {
+    overflow: hidden;
+  }
+
+  img[src*=".jpg"] {
+    transition: transform 700ms ease;
+  }
+
+  img[src*=".jpg"]:hover {
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img[src*=".jpg"] {
+    animation: none;
+  }
+
+  img[src*=".jpg"]:hover {
+    transform: none;
+  }
+}
