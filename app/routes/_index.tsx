@@ -86,7 +86,7 @@ const PROJECTS = [
 ];
 
 const STEPS = [
-  ["Tell me what you need", "Share the piece you have n mind, how you’ll wear it, and any date you’re working toward."],
+  ["Tell me what you need", "Share the piece you have in mind, how you’ll wear it, and any date you’re working toward."],
   ["Settle the details", "We’ll talk through fabric and fit, take measurements, and agree on a quote and timeline before cutting."],
   ["Fine-tune the fit", "Once the piece is cut and sewn, we’ll check how it sits and moves and adjust where needed."],
 ];

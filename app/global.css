@@ -295,4 +295,9 @@
 
 .agent-native-app-main {
   scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.agent-native-app-main::-webkit-scrollbar {
+  display: none;
 }
