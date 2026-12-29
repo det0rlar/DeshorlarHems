@@ -190,7 +190,9 @@ export default function HomeRoute() {
         const section = document.getElementById(id);
         if (section && section.getBoundingClientRect().top <= probe) current = id;
       }
-      const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2;
+      const atBottom =
+        scroller.scrollHeight > scroller.clientHeight &&
+        scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2;
       setActive(atBottom ? "contact" : current);
       const isOnScreen = (el: HTMLElement | null) => {
         if (!el) return false;
@@ -204,9 +206,15 @@ export default function HomeRoute() {
           !isOnScreen(document.getElementById("contact")),
       );
     };
+    const observer = new ResizeObserver(update);
+    observer.observe(scroller);
+    if (pageRef.current) observer.observe(pageRef.current);
     scroller.addEventListener("scroll", update, { passive: true });
     update();
-    return () => scroller.removeEventListener("scroll", update);
+    return () => {
+      observer.disconnect();
+      scroller.removeEventListener("scroll", update);
+    };
   }, []);
 
   return (
