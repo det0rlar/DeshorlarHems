@@ -198,7 +198,11 @@ export default function HomeRoute() {
         const bounds = scroller.getBoundingClientRect();
         return rect.bottom > bounds.top && rect.top < bounds.bottom;
       };
-      setShowPill(!isOnScreen(heroCtaRef.current) && !isOnScreen(servicesCtaRef.current));
+      setShowPill(
+        !isOnScreen(heroCtaRef.current) &&
+          !isOnScreen(servicesCtaRef.current) &&
+          !isOnScreen(document.getElementById("contact")),
+      );
     };
     scroller.addEventListener("scroll", update, { passive: true });
     update();
