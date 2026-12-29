@@ -1,5 +1,5 @@
 import { appPath } from "@agent-native/core/client/api-path";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { STUDIO, whatsappLink } from "@/lib/studio";
 
@@ -174,18 +174,67 @@ function Faq({ question, answer, id }: { question: string; answer: string; id: s
 }
 
 export default function HomeRoute() {
+  const pageRef = useRef<HTMLDivElement>(null);
+  const heroCtaRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState("home");
+  const [inView, setInView] = useState<Record<string, boolean>>({ hero: true });
+
+  useEffect(() => {
+    const scroller = pageRef.current?.closest("main");
+    if (!scroller) return;
+    const update = () => {
+      const probe = scroller.getBoundingClientRect().top + scroller.clientHeight * 0.35;
+      let current = "home";
+      for (const [, id] of NAV) {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= probe) current = id;
+      }
+      const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2;
+      setActive(atBottom ? "contact" : current);
+    };
+    scroller.addEventListener("scroll", update, { passive: true });
+    update();
+    return () => scroller.removeEventListener("scroll", update);
+  }, []);
+
+  useEffect(() => {
+    const scroller = pageRef.current?.closest("main");
+    if (!scroller) return;
+    const targets = new Map<Element, string>();
+    if (heroCtaRef.current) targets.set(heroCtaRef.current, "hero");
+    for (const id of ["services", "contact"]) {
+      const el = document.getElementById(id);
+      if (el) targets.set(el, id);
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setInView((prev) => {
+          const next = { ...prev };
+          for (const entry of entries) {
+            const key = targets.get(entry.target);
+            if (key) next[key] = entry.isIntersecting;
+          }
+          return next;
+        });
+      },
+      { root: scroller },
+    );
+    targets.forEach((_, el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  const showPill = !inView.hero && !inView.services && !inView.contact;
 
   return (
-    <div id="home" className="w-full overflow-x-clip bg-white font-['Instrument_Sans_Variable',sans-serif] text-[#53574a] [color-scheme:light]">
+    <div ref={pageRef} id="home" className="w-full overflow-x-clip bg-white font-['Instrument_Sans_Variable',sans-serif] text-[#53574a] [color-scheme:light]">
       <header className={WRAP}>
         <div className="border-b border-[#c7c2b3] md:flex md:h-[78px] md:items-center md:justify-between xl:h-[86px]">
-          <a href="#home" onClick={() => setActive("home")} className={`${SERIF} flex h-[86px] items-center text-2xl leading-8 tracking-[-0.7px] text-[#252921] md:h-auto ${FOCUS}`}>
+          <a href="#home" className={`${SERIF} flex h-[86px] items-center text-2xl leading-8 tracking-[-0.7px] text-[#252921] md:h-auto ${FOCUS}`}>
             Deshorlar Hems
           </a>
           <nav aria-label="Main" className="flex h-[38px] items-center justify-between text-[11px] font-semibold leading-5 md:h-8 md:w-[307px] md:text-[13px]">
             {NAV.map(([label, id]) => (
-              <a key={id} href={`#${id}`} onClick={() => setActive(id)} aria-current={active === id ? "location" : undefined} className={`hover:text-[#252921] ${active === id ? "text-[#252921] underline underline-offset-4" : ""} ${FOCUS}`}>
+              <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined} className={`hover:text-[#252921] ${active === id ? "text-[#252921] underline underline-offset-4" : ""} ${FOCUS}`}>
                 {label}
               </a>
             ))}
@@ -203,7 +252,7 @@ export default function HomeRoute() {
             <p className={`${BODY} mt-5 max-w-[420px] md:mt-3.5 xl:mt-[19px]`}>
               Tell me where you'll wear it and how you want it to feel. I'll draft the pattern from your measurements, and we'll settle the fit before I cut.
             </p>
-            <div className="mt-2.5 md:mt-4 xl:mt-6 xl:max-w-[342px]">
+            <div ref={heroCtaRef} className="mt-2.5 md:mt-4 xl:mt-6 xl:max-w-[342px]">
               <Button message={ORDER_MESSAGE} className="px-5 text-base">Start your custom order</Button>
               <p className={`${NOTE} mt-2.5`}>Replies on WhatsApp within a few hours.</p>
             </div>
@@ -339,6 +388,19 @@ export default function HomeRoute() {
         </div>
       </section>
 
+      <div className="pointer-events-none fixed inset-x-0 bottom-5 z-50 flex justify-center px-[22px]">
+        <a
+          href={whatsappLink(ORDER_MESSAGE)}
+          target="_blank"
+          rel="noreferrer"
+          data-visible={showPill}
+          className={`order-pill pointer-events-auto flex min-h-[48px] items-center gap-3 rounded-full bg-[#dce898] px-6 text-sm font-semibold leading-[22px] text-[#252921] hover:bg-[#d2e07f] ${FOCUS}`}
+        >
+          Start your custom order
+          <img src={asset("arrow.svg")} alt="" className="size-[18px] shrink-0" />
+        </a>
+      </div>
+
       <footer className="border-t border-[#3f3f38] bg-[#2a2a25] text-[#f6f3ea]">
         <div className={`${WRAP} pb-8 pt-[41px] md:pb-[18px] md:pt-[35px] xl:pb-[22px] xl:pt-[43px]`}>
           <div className="flex items-center justify-between gap-2 md:justify-start md:gap-[22px]">
@@ -350,7 +412,7 @@ export default function HomeRoute() {
             <Socials />
             <nav aria-label="Footer" className="flex justify-between text-[11px] font-semibold leading-5 md:w-[365px] md:justify-start md:gap-[37px] md:text-[13px]">
               {NAV.map(([label, id]) => (
-                <a key={id} href={`#${id}`} onClick={() => setActive(id)} className={`hover:text-[#dce898] ${FOCUS}`}>{label}</a>
+                <a key={id} href={`#${id}`} className={`hover:text-[#dce898] ${FOCUS}`}>{label}</a>
               ))}
             </nav>
           </div>

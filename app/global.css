@@ -301,3 +301,30 @@
 .agent-native-app-main::-webkit-scrollbar {
   display: none;
 }
+
+.order-pill {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease,
+    visibility 200ms;
+}
+
+.order-pill[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition:
+    opacity 240ms ease,
+    transform 240ms ease,
+    visibility 240ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .order-pill,
+  .order-pill[data-visible="true"] {
+    transform: none;
+  }
+}
