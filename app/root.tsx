@@ -6,7 +6,7 @@ import { getThemeInitScript } from "@agent-native/core/client/theme";
 import { useDbSync } from "@agent-native/core/client/use-db-sync";
 import { AppProviders } from "@agent-native/toolkit/app/providers";
 import { useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import type { LinksFunction } from "react-router";
 
@@ -79,12 +79,22 @@ function DbSyncSetup() {
   return null;
 }
 
+function ClientDbSync() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  return mounted ? <DbSyncSetup /> : null;
+}
+
 export default function Root() {
   const [queryClient] = useState(() => createAgentNativeQueryClient());
   return (
     <AppToolkitProvider>
-      <AppProviders queryClient={queryClient} i18n={{ catalog: i18nCatalog }}>
-        <DbSyncSetup />
+      <AppProviders
+        queryClient={queryClient}
+        i18n={{ catalog: i18nCatalog }}
+        isPublicPath
+      >
+        <ClientDbSync />
         <AppLayout>
           <Outlet />
         </AppLayout>
