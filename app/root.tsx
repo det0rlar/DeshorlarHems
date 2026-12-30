@@ -85,6 +85,20 @@ function ClientDbSync() {
   return mounted ? <DbSyncSetup /> : null;
 }
 
+function ClientAnalytics() {
+  const [mounted, setMounted] = useState(false);
+  const [Analytics, setAnalytics] = useState<React.ComponentType | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+    import("@vercel/analytics/react").then((mod) => {
+      setAnalytics(() => mod.Analytics);
+    });
+  }, []);
+
+  return mounted && Analytics ? <Analytics /> : null;
+}
+
 export default function Root() {
   const [queryClient] = useState(() => createAgentNativeQueryClient());
   return (
@@ -95,6 +109,7 @@ export default function Root() {
         isPublicPath
       >
         <ClientDbSync />
+        <ClientAnalytics />
         <AppLayout>
           <Outlet />
         </AppLayout>
